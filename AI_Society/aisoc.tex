@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes,positioning,arrows,arrows.meta,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[nosf]{kpfonts}
+\usepackage[t1]{sourcesanspro}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[top=22mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage[framemethod=tikz]{mdframed}
+\usepackage{environ}
+\usepackage{microtype}
+\usepackage[inline]{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  pdfauthor={Jannis Alsbach},
+  pdftitle={AI and Society: Study Summary},
+  pdfsubject={Exam Summary},
+  pdfkeywords={AI governance, platform governance, labour market, performativity, AI risks},
+  colorlinks=true, linkcolor=myblue, urlcolor=myblue
+}
+
+\input{inhalt/def}
+
+% true: highlight content not taken from the lecture (added, reading) and show open questions (\unclear)
+% false: clean version, marked content shown as normal text, \unclear hidden
+\showmarkerstrue
+
+% true: show self-test answers at the end of each chapter
+% false: hide them (for practicing)
+\showanswerstrue
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6ex}
+\pagestyle{plain}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% Title page
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering\sffamily
+  \vspace*{0.25\textheight}
+  {\Huge\bfseries\color{myblue} AI and Society\par}
+  \vspace{1ex}
+  {\Large\color{myblue} Risks, Responsibility and Governance\par}
+  \vspace{3ex}
+  {\large Summary\par}
+  \vspace{2ex}
+  {\color{mygray} ETH Zürich, HS 2026\par}
+  \vspace{1ex}
+  {\color{mygray}\small by~\texttt{@jalsbach}\par}
+  \vfill
+  \vspace*{0.08\textheight}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------------
+% Chapters (one per lecture)
+% ---------------------------------------------------------------------
+\setcounter{section}{-1}
+
+% \input{inhalt/00_opening}\clearpage
+% \input{inhalt/01_platform_governance}\clearpage
+% \input{inhalt/02_raisd}\clearpage
+% \input{inhalt/03_governance_paradoxes}\clearpage
+% \input{inhalt/04_ai_social_impact}\clearpage
+% \input{inhalt/05_careers}\clearpage
+% \input{inhalt/06_managing_risks}\clearpage
+% \input{inhalt/07_labour_market}\clearpage
+% \input{inhalt/08_cybersecurity}\clearpage
+% \input{inhalt/09_power_politics}\clearpage
+% \input{inhalt/10_performativity}\clearpage
+% \input{inhalt/11_human_ai_collaboration}\clearpage
+% \input{inhalt/12_running_amok}\clearpage
+% \input{inhalt/13_synthesis}
+
+\end{document}

@@ -3,6 +3,7 @@
 
 /archive
 lectures/
+readings/
 
 # LaTeX build output
 build/
