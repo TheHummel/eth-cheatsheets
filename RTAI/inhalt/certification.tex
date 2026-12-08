@@ -228,3 +228,104 @@ Since $x_6 \ge 0$, Box proves $2x_6 + 1 > 0$.
 
 \textbf{The problem with Box}: besides the affine transformer (above), the \textbf{ReLU} transformer also
 loses precision (fix: DeepPoly, below).
+\subsection{DeepPoly}
+Box loses too much precision in \textbf{both} the affine and the ReLU transformer. 
+\textbf{DeepPoly} is a Polyhedra-style convex relaxation whose \textbf{affine transformer does not
+lose precision}; its ReLU transformer still loses some.
+
+\definition{DeepPoly shape} for each neuron $x_i$ keep
+\begin{itemize}
+  \item one \textbf{interval constraint}: $l_i \le x_i \le u_i$
+    \textit{($l_i, u_i$: concrete numbers, as in Box)}
+  \item two \textbf{relational constraints}: $a_i^{\le} \le x_i$ and $x_i \le a_i^{\ge}$, where
+    $a_i^{\le}, a_i^{\ge}$ are of the form $\sum_j w_j \cdot x_j + v$ (i.e. over neurons $x_j$ of
+    earlier layers) \textit{(give the precision, as terms can cancel; the interval is computed from them
+    by backsubstitution)}
+\end{itemize}
+\begin{itemize}
+  \item Less precise than Polyhedra, which allows any number of constraints but has exponential complexity
+  \item Captures affine transformations precisely
+  \item Custom transformers for ReLU, sigmoid, tanh and maxpool
+\end{itemize}
+
+\subsubsection{Affine Transformer}
+For $x_j = \sum_i w_i x_i + b$: $a_j^{\le} = a_j^{\ge} = \sum_i w_i x_i + b$ (exact), e.g.\
+$x_3 \ge x_1 + x_2$, $x_3 \le x_1 + x_2$. The concrete bounds $l_j, u_j$ are computed by
+\textbf{backsubstitution} (below).
+
+\subsubsection{ReLU Transformer}
+Single-neuron transformer for $x_j \coloneqq \max(0, x_i)$ that uses $l_i, u_i$:
+\begin{itemize}
+  \item \textbf{Strictly negative}, if $u_i \le 0$: $a_j^{\le} = a_j^{\ge} = 0$, $\mathbf{l_j = u_j = 0}$
+  \item \textbf{Strictly positive}, if $l_i \ge 0$: $a_j^{\le} = a_j^{\ge} = x_i$, $\mathbf{l_j = l_i}$, $\mathbf{u_j = u_i}$
+  \item \textbf{Crossing}, $l_i < 0 < u_i$: relaxation (write $x = x_i$, $y = x_j$, $l = l_x$, $u = u_x$):
+    \[
+      \begin{aligned}
+        y &\le \lambda (x - l) = \lambda x - \lambda l && \text{(line through $(l,0)$ and $(u,u)$)} \\
+        \lambda &= \frac{u - 0}{u - l} = \frac{u}{u - l} && \text{(slope)}
+      \end{aligned}
+    \]
+    plus one lower bound:
+    \begin{itemize}
+      \item \textbf{Relaxation I}: $y \ge 0$
+      \item \textbf{Relaxation II}: $y \ge x$
+      \item \textbf{Relaxation $\alpha$}: $y \ge \alpha x$, $\alpha \in [0,1]$
+        ($\alpha = 0$: I, $\alpha = 1$: II)
+    \end{itemize}
+    The upper bound $x \le u$ is kept as part of the previous layer.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[font=\tiny, >=Stealth, scale=0.72]
+  \foreach \dx/\dy/\name/\low in {0/0/{I: $y \ge 0$}/0, 3.75/0/{II: $y \ge x$}/1,
+                                 7.5/0/{$\alpha$: $y \ge \alpha x$ ($\alpha = 0.4$)}/2}{
+    \begin{scope}[xshift=\dx cm, yshift=\dy cm]
+      \ifcase\low
+        \fill[myblue!18] (-1.5,0) -- (1,1) -- (1,0) -- cycle;
+        \draw[myblue] (-1.5,0) -- (1,1) -- (1,0) -- cycle;
+      \or
+        \fill[myblue!18] (-1.5,0) -- (1,1) -- (-1.5,-1.5) -- cycle;
+        \draw[myblue] (-1.5,0) -- (1,1) -- (-1.5,-1.5) -- cycle;
+      \or
+        \fill[myblue!18] (-1.5,0) -- (1,1) -- (1,0.4) -- (-1.5,-0.6) -- cycle;
+        \draw[myblue] (-1.5,0) -- (1,1) -- (1,0.4) -- (-1.5,-0.6) -- cycle;
+        \node[myblue, below right=-1pt] at (-1.4,-0.62) {$\alpha x$};
+      \fi
+      \draw[->, mygray] (-1.8,0) -- (1.5,0) node[right] {$x$};
+      \draw[->, mygray] (0,-1.6) -- (0,1.3) node[above] {$y$};
+      \draw[gray!60, densely dashed, thin] (-1.5,-1.6) -- (-1.5,1.3);
+      \draw[gray!60, densely dashed, thin] (1,-1.6) -- (1,1.3);
+      \draw[mygreen, very thick] (-1.5,0) -- (0,0) -- (1,1);
+      \fill[gray] (-1.5,0) circle (0.06);
+      \fill[gray] (1,0) circle (0.06);
+      \fill[myblue] (1,1) circle (0.05) node[above left=-1pt] {$(u,u)$};
+      \node[below left=0pt, fill=white, inner sep=1pt] at (-1.5,0) {$\color{gray}l$};
+      \node[below right=0pt, fill=white, inner sep=1pt] at (1,0) {$\color{gray}u$};
+      \node[myblue, above left=-2pt] at (-0.5,0.4) {$\lambda(x-l)$};
+      \node at (0,-1.9) {\name};
+    \end{scope}
+  }
+\end{tikzpicture}
+\end{center}
+{\scriptsize \textcolor{mygreen}{Green}: exact ReLU; \textcolor{myblue}{blue}: DeepPoly relaxation
+(the area between the lower and upper constraint, $x \in [l,u]$)\par}
+
+\begin{itemize}
+  \item Varying $\alpha$ gives different, \textbf{non-comparable} relaxations; $\alpha$ can even be
+    \textbf{learned} to get one more likely to verify the property (``slope optimization'')
+  % \item \textbf{Other ReLU relaxations} (crossing case): \textbf{Exact} [Katz et al., CAV'17]; \textbf{Box} [Gehr et al., S\&P'18]: $y \in [0, u]$; \textbf{Triangle}
+  %   [Ehlers et al., ATVA'17]: $y \ge 0$, $y \ge x$, $y \le \lambda(x - l)$; \textbf{Zonotope}
+  %   (Wong et al.\ ICML'18, FastLin ICML'18, DeepZ NeurIPS'18): parallelogram between two parallel lines of
+  %   slope $\lambda$ \addedin{($\lambda x \le y \le \lambda(x - l)$)}; \textbf{CROWN} [NeurIPS'18] /
+  %   \textbf{DeepPoly} [POPL'19]: relaxations I and II
+\end{itemize}
+\comment{} DeepPoly (paper) picks the lower bound with the smaller area: $y \ge x$ if $u > -l$, else $y \ge 0$.
+
+\subsubsection{Backsubstitution}
+\textbf{Goal}: \textbf{sound and tight} bounds. Instead of the previous layer's concrete $l, u$, substitute the
+\textbf{relational constraints} layer by layer down to the input, then plug in the input bounds to get the current neuron's $l, u$.
+
+\textbf{Rule}: for an upper bound, a variable with positive coefficient is replaced by its upper
+constraint $a^{\ge}$ and one with negative coefficient by its lower constraint $a^{\le}$ (vice versa for
+lower bounds). Every step keeps the bound sound.
+
