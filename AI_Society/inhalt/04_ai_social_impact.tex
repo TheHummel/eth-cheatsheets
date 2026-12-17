@@ -1,0 +1,149 @@
+\section{Building and Deploying Human-Centered AI for Social Impact}
+\label{sec:ai_social_impact}
+
+\textbf{Speaker}: George Jojo Boateng (AI4Impact Lab, ETH Zurich; co-founder of Kwame AI)
+
+% ---------------------------------------------------------------------
+\subsection{Core Question and Thesis}
+
+How can AI be leveraged to make real-world impact? Boateng's approach: \textbf{build, deploy and
+evaluate human-centered AI systems in the real world} to improve people's lives, with projects in
+health, education and justice, mostly in Africa. His lesson from these projects is that impact
+depends less on the model than on \textbf{designing for the local context}: limited access to
+computers, expensive internet data, local languages and accents, institutional partners and users'
+willingness to change their routines. For each project he asks what the \emph{risks and unintended
+consequences} of deploying it would be.
+
+% ---------------------------------------------------------------------
+\subsection{Key Concepts}
+
+\definition{Human-centered AI for social impact} AI built around a concrete problem of real users,
+deployed outside the lab and evaluated there, rather than developed and benchmarked in isolation
+
+\definition{Designing for low-resource settings} the recurring design principle: use the devices
+people have (smartphones, WhatsApp) instead of computers; downloadable text notes instead of videos;
+offline functions; local languages, accents and syllabi
+
+\definition{Lawyers / humans in the loop} in Lex Pro Se, AI answers instantly, and users can pay to
+have a lawyer verify the answer. Human review is the safeguard against unreliable AI output
+
+\definition{AI Grand Challenge} an ambitious public benchmark to drive progress. Boateng's: build an
+AI that wins Ghana's National Science and Maths Quiz (NSMQ) live, like IBM Watson won
+\emph{Jeopardy!} in 2011. Motivation: there is no robust benchmark for AI tutors in real-world,
+African settings
+
+% ---------------------------------------------------------------------
+\subsection{Projects at a Glance}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.3\linewidth}@{}}
+\toprule
+\textbf{Project} & \textbf{Problem and solution} & \textbf{Context-specific lesson} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{AI4Health}} \\
+Wearable AI for rheumatoid arthritis & finding the right treatment is slow, and flares in daily life
+  are not monitored. Smartwatch data, joint photos and app questionnaires feed ML models that predict
+  treatment response and disease activity (pilot study planned) & vision: unobtrusive monitoring and
+  timely intervention \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{AI4Education}} \\
+SuaCode & only 1\,\% of African children leave school with basic coding skills; 11\,\% of students in
+  sub-Saharan Africa have a household computer, but smartphones are widespread. A smartphone-based
+  coding course, later an app with an AI assistant; 5,600 learners in 132 countries & smartphones
+  instead of computers; text notes and offline coding because data is expensive \\
+\addlinespace
+AutoGrad, plagiarism detector, Kwame & running cohorts needed much manual work (grading, plagiarism,
+  repeated questions). Automated grading and feedback; plagiarism detection with visual proof; Kwame,
+  a bilingual (English/French) AI teaching assistant & automate the bottlenecks of scaling \\
+\addlinespace
+Adesua (Kwame for Science) & 38:1 student--teacher ratio in sub-Saharan primary schools; 15 million
+  teachers needed by 2030. Answers to science questions and practice tests from past national exams,
+  moved from a web app to a \textbf{WhatsApp bot}; 6-month pilot in Ghana in 2025 (users rated it
+  very helpful) & WhatsApp for low-data access; low engagement without a structured group of students
+  $\Rightarrow$ formal partnerships with organizations that work with schools \\
+\addlinespace
+Brilla AI & AI contestant for the NSMQ (debut at the 2023 final): speech-to-text, question answering,
+  text-to-speech & needs speech recognition and output for Ghanaian accents and scientific terms; data
+  collection is a major effort \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textbf{AI4Justice}} \\
+Eskwai & legal work is manual, tedious and slow; an AI legal assistant for African legal professionals
+  (12,000 users, 500+ law firms and legal teams) & legal content is hard to access $\Rightarrow$
+  partnerships (e.g.\ judicial service) \\
+\addlinespace
+Lex Pro Se & in low- and middle-income countries, individuals and small firms are trapped between
+  traditional law (out of reach, costly, slow) and generic AI such as ChatGPT (unreliable,
+  hallucinations, lacks local context). A WhatsApp AI agent with \textbf{lawyers in the loop} who
+  verify answers for a fee & reluctance to change legal workflows $\Rightarrow$ training, patience \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Challenges, Lessons and Risks}
+
+\textbf{Lessons}:
+\begin{itemize}
+  \item \textbf{Infrastructure}: limited access to computers $\Rightarrow$ smartphone platforms;
+    expensive data $\Rightarrow$ text, offline functions, WhatsApp
+  \item \textbf{Adoption is social, not technical}: low engagement without a structured user group;
+    professionals reluctant to change workflows; content hard to access $\Rightarrow$ formal
+    partnerships with institutions, training, patience
+  \item \textbf{Local data and models}: generic speech and language models fail on local accents,
+    scientific expressions and local syllabi, so local data must be collected (a major effort)
+\end{itemize}
+
+\begin{reading}[Boateng 2024, optional reading]
+\textbf{Challenges of AI in education in Africa}:
+\begin{itemize}
+  \item Access to devices, affordable internet and reliable electricity. Deploying AI tutors only
+    where infrastructure exists could \textbf{widen the divide} between haves and have-nots
+  \item Lack of regulatory support: e.g.\ boarding schools in Ghana do not allow students' devices
+  \item Heterogeneous education systems (different exams, languages) across 54 countries make scaling
+    costly
+  \item Educational materials are often not digitized; OCR fails on scientific symbols
+  \item \textbf{Biased AI}: pretrained models lack data from the Global South (e.g.\ speech
+    recognition fails on African accents), so they work poorly in the African context
+  \item \textbf{Overreliance and cheating}: students use AI as a crutch for homework and exams and
+    miss the learning
+  \item \textbf{Hallucinations}: confidently wrong answers can create a false sense of understanding
+\end{itemize}
+\textbf{Opportunities}: widespread smartphones; generative AI for teaching assistants and tutors,
+grounded in local syllabi through RAG to reduce hallucinations;
+community initiatives (AfricAIED workshop and hackathon).
+\end{reading}
+
+\begin{added}
+\textbf{Risks per domain}:
+\begin{itemize}
+  \item \textbf{Health} (predicting treatment response): wrong predictions delay treatment;
+    sensitive health data from wearables (privacy); patients without smartwatches are left out;
+    clinicians may over-rely on the prediction
+  \item \textbf{Education} (teaching assistants, quiz AI): hallucinations, overreliance and cheating,
+    fewer human teachers instead of more, widening gaps between connected and unconnected students
+  \item \textbf{Justice} (legal AI): wrong legal advice with serious consequences, unclear liability,
+    confidentiality of client data; human verification only for those who pay for it
+\end{itemize}
+\end{added}
+
+% ---------------------------------------------------------------------
+\subsection{Critical Assessment}
+
+\textbf{Limitations raised in the lecture}: impact on learning outcomes has not yet been evaluated
+(listed as a next step for Adesua); low engagement and reluctance to adopt were real obstacles.
+
+\begin{added}
+\textbf{Further points}:
+\begin{itemize}
+  \item \textbf{Evidence}: much of the evidence is usage, ratings and satisfaction, not causal impact
+    (e.g.\ on learning or health outcomes)
+  \item \textbf{Founder and researcher in one}: Boateng studies tools his own company sells, which
+    calls for independent evaluation
+  \item \textbf{Techno-solutionism}: an AI tutor does not fix the teacher shortage; the risk is that it
+    becomes a cheap substitute rather than a supplement
+  \item \textbf{Counterpoint to ``AI from the West''}: building local models and data (accents,
+    syllabi) is a direct response to the bias problem that generic models create
+\end{itemize}
+\end{added}

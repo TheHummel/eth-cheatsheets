@@ -1,0 +1,259 @@
+\section{Platform Governance and Automated Enforcement: YouTube Content ID}
+\label{sec:platform_governance}
+
+\textbf{Speaker}: Stefan Bechtold (ETH Zürich), with S.~Arnórsson, C.~Peukert and C.~Tucker
+
+% ---------------------------------------------------------------------
+\subsection{Core Question and Thesis}
+
+Digital platforms promised \emph{disintermediation}: automated copyright enforcement should let
+individual creators assert their rights directly and weaken legacy intermediaries (labels,
+publishers, collecting societies). With what they call the first large-scale algorithmic audit of
+YouTube Content ID, Bechtold and co-authors ask: \emph{when copyright enforcement is automated and
+privately governed, whose rights are enforced accurately, and why?}
+
+Their answer: the matching algorithm works well, yet enforcement deviates from copyright law in
+both directions. Who gets \emph{effective access} to the system drives under-enforcement (major
+labels and popular works are covered, small rightsholders are not), and \emph{poor rights metadata}
+drives over-enforcement. Bechtold's conclusion: \textbf{automated enforcement is a governance
+problem, not only a matching problem}; institutional design choices, not algorithms, drive the gaps.
+So the promise of disintermediation is largely not kept; effective enforcement still runs
+through large intermediaries.
+
+% ---------------------------------------------------------------------
+\subsection{Key Concepts}
+
+\definition{Disintermediation} the promise that digital tools lower identification and
+enforcement costs, so creators can enforce their rights without intermediaries
+
+\definition{Private (platform) governance} enforcement is \emph{automated and privately governed}:
+the platform, not the law, decides who may participate, which rights metadata is accepted and how
+disputes are handled. Copyright enforcement has become platform infrastructure, automated to preserve
+scale while limiting the platform's liability
+
+\definition{YouTube Content ID} automated enforcement system that compares every upload with
+\emph{reference files} supplied by rightsholders; on a match it issues a \emph{claim} and applies the
+rightsholder's policy: \textbf{monetize}, \textbf{block} or \textbf{track}. YouTube decides who may
+participate. About 2.5 billion claims per year; over 90\,\% end in monetization (not removal); more
+than \$12 billion paid to rightsholders since 2007
+
+\definition{Rent allocation} monetization redirects YouTube's ad revenue from the uploader to the
+claimant, so a wrong claim moves money to the wrong party
+
+\definition{Composition vs.\ recording rights} music copyright has two parts: the
+\emph{composition} (composer, often assigned to publishers) and the \emph{recording} (performer,
+often assigned to labels). Their terms differ between the US and the EU
+
+\definition{Algorithmic audit} studying a platform's system from the outside by feeding it inputs
+with known ground truth and observing its outputs. Bechtold sees such audits as a way to understand
+platforms' operations and compliance, to inform legal frameworks for platforms, and as a
+risk-assessment tool for regulating platforms and AI systems
+
+\definition{Under-/over-enforcement} a protected work receives no claim / an unprotected work (or
+one unprotected in that territory) receives a claim
+
+\definition{Copyfraud} falsely claiming copyright over material one does not own, e.g.\
+public-domain works
+
+\definition{Brussels effect} here: Content ID often enforces \emph{European} copyright terms for US
+audiences. General term (Anu Bradford): EU rules become de facto global standards because
+global firms find it cheaper to apply the strictest large market's rules everywhere than to
+differentiate by country. In AI governance, the same is expected of the EU AI Act. Note that in
+Content ID the effect is not a deliberate policy choice but a side effect of coarse metadata.
+
+% ---------------------------------------------------------------------
+\subsection{How Content ID Works: Two Layers, Three Access Tiers}
+
+Content ID combines a matching technology with a rights database, and errors can arise in either
+layer:
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  box/.style={draw=myblue, fill=myblue!8, rounded corners=2pt, align=center,
+              minimum height=8mm, inner sep=3pt},
+  db/.style={draw=myadded, fill=myadded!8, rounded corners=2pt, align=center,
+             minimum height=8mm, inner sep=3pt},
+  >=Stealth]
+  \node[box] (up) {User\\upload};
+  \node[box, right=6mm of up] (aid) {Audio ID\\(recording match)};
+  \node[box, below=5mm of aid] (mid) {Melody ID\\(composition match)};
+  \node[db, right=8mm of aid, yshift=-6.5mm, minimum height=21mm, text width=33mm] (asset)
+      {Asset database\\[2pt]\scriptsize owner, type of right,\\territories,
+       policy (set by claimant)};
+  \node[box, right=8mm of asset, text width=17mm] (out) {Monetize /\\block /\\track};
+  \draw[->] (up) -- (aid);
+  \draw[->] (aid) -- node[right, font=\scriptsize\itshape] {if no match} (mid);
+  \draw[->] (aid.east) -- (aid.east -| asset.west);
+  \draw[->] (mid.east) -- (mid.east -| asset.west);
+  \draw[->] (asset) -- (out);
+  \node[below=1.5mm of mid, font=\scriptsize\color{myblue}, align=center]
+      {\textbf{technical layer}:\\is the correct work identified?};
+  \node[below=1.5mm of asset, font=\scriptsize\color{myadded}, align=center]
+      {\textbf{institutional layer}:\\does the claim reflect\\legal entitlement?};
+\end{tikzpicture}
+\end{center}
+
+The metadata (who owns which right, where, with which policy) comes from the claimant. Access is
+restricted: according to YouTube, Content ID is for owners ``with the most complex copyright
+management needs'' who have submitted many valid takedown requests and ``have the resources to manage
+Content ID''. This creates three tiers:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth} X@{}}
+\toprule
+\textbf{Tier} & \textbf{Who and at what cost} \\
+\midrule
+Direct access & large labels, publishers, collecting societies; lowest friction \\
+Intermediated access & small rightsholders via distributors (DistroKid, TuneCore, CD Baby), which keep
+  20--30\,\% of Content ID revenue and/or charge fees \\
+Outside Content ID & only takedown tools (removal, \emph{no} monetization); unaware, not qualified, or
+  not worth it \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Evidence and Findings}
+
+\textbf{Design}: algorithmic audit with thousands of private, blank-screen videos uploaded via the
+official YouTube API, each carrying the audio of a work whose copyright status is known (ground
+truth): copyrighted contemporary recordings, public-domain classical works, and classical works
+protected in the EU but not always in the US. The authors then record which uploads get claimed.
+They separate three possible sources of error: the \emph{algorithm} (is the right work matched?), the
+\emph{data} (is protection status recognized?), and \emph{institutional design} (are errors
+systematic, due to access rules or data quality?).
+
+\textbf{Results at a glance}:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Finding} & \textbf{Driver} \\
+\midrule
+Matching: right work identified? & yes: correct work in \textbf{93--98\,\%} of claims & algorithm works \\
+\addlinespace
+Under-enforcement: protected works claimed? & only about half (\textbf{less than 55\,\%}) of
+  copyrighted recordings claimed; the 3 major labels file 42.5\,\% of claims with $\approx$8\,\% of tracks; major-label and
+  popular works $\approx$ fully enforced & access and participation \\
+\addlinespace
+Over-enforcement: public domain left alone? & \textbf{more than 45\,\%} of public-domain works claimed;
+  wrong metadata (e.g.\ a Haydn work attributed to Bartók); about a quarter of these claims by
+  entities named \emph{LatinAutor}; ``at least 25\,\%'' could be fraud & rights metadata \\
+\addlinespace
+Territorial accuracy & works unprotected in the US but claimed there: \textbf{49\,\%}; protected there
+  but not claimed: \textbf{38\,\%}; the \emph{claimant}, not the law, explains most variation
+  (Brussels effect) & coarse territorial metadata \\
+\addlinespace
+Correction by disputes? & only \textbf{0.51\,\%} of $\approx$2.5 billion claims disputed (2025),
+  although 67\,\% of disputes succeed & contesting is costly \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Who gets enforced}: label and popularity interact. For unpopular recordings, roughly 40\,\% of
+non-major vs.\ 80\,\% of major-label works are claimed; for the most popular, both approach full
+enforcement. The gap hurts small, less popular creators most:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.55\linewidth, height=4.2cm,
+  xmin=0, xmax=1, ymin=0.3, ymax=1.05,
+  xlabel={popularity (relative)}, ylabel={share claimed},
+  xtick={0,0.5,1}, ytick={0.4,0.6,0.8,1},
+  label style={font=\footnotesize}, tick label style={font=\footnotesize},
+  legend style={font=\footnotesize, draw=none, at={(1.03,0.5)}, anchor=west},
+  axis lines=left]
+  \addplot[myblue, very thick, domain=0:1] {0.80 + 0.20*x};
+  \addplot[myred, very thick, domain=0:1] {0.40 + 0.59*x};
+  \legend{major label, non-major}
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize\color{mygray} Schematic of the fitted lines}
+\end{center}
+
+\textbf{Territorial example}: Shostakovich (died 1975). His Symphony No.~1 (published 1927) is protected
+in the EU but not in the US; Symphony No.~5 (published 1939) is protected in both. Content ID still
+tends to apply the EU status in the US. (The EU protects compositions until 70 years after
+the composer's death; in the US, works from before 1978 are protected for 95 years from publication.)
+
+\textbf{Interpretation}: accurate matching is conceptually separate from whether the claimant controls
+an enforceable right. The \emph{algorithm} works well; \emph{governance and effective participation}
+explain under-enforcement; \emph{rights-data quality} explains over-enforcement and territorial errors.
+The dispute process cannot fix this, because it relies on individual uploaders noticing and
+contesting errors one by one, and YouTube does not systematically verify ownership, territories or
+expiry dates (no expiration date is required per asset).
+
+% ---------------------------------------------------------------------
+\subsection{Why the Gaps Arise and What to Do}
+
+\textbf{The four conclusions}:
+\begin{enumerate}
+  \item \textbf{Matching works}: the fingerprinting algorithm is highly accurate
+  \item \textbf{Under-enforcement reflects incomplete effective participation}: restricted direct
+    access plus costly intermediation make non-participation privately rational for small works
+  \item \textbf{Over-enforcement reflects weak rights-data governance}: incorrect and coarse metadata
+    persists
+  \item \textbf{Institutional design choices, not algorithms, drive the gaps}
+\end{enumerate}
+
+\textbf{Platform incentives (toy model)}: YouTube maximizes its own profit, not social welfare, so it
+rationally chooses too little on two margins:
+\begin{itemize}
+  \item \textbf{Coverage margin}: YouTube does not internalize the full social value of enforcing
+    \emph{small} rightsholders' valid rights. For a low-view work, the expected revenue minus the
+    intermediary's cut does not cover the fees, so it stays out: \emph{privately rational, socially
+    inefficient}
+  \item \textbf{Verification margin}: YouTube does not bear the harm that invalid claims do to
+    uploaders or the revenue misallocated to invalid claimants, so it invests too little in
+    checking rights data
+\end{itemize}
+
+\textbf{Policy should target the two margins separately}:
+\begin{itemize}
+  \item Lower the cost and opacity of intermediated access (coverage)
+  \item Separate broad access to matching and reporting from stronger verification before
+    monetizing or blocking
+  \item Require periodic re-attestation of rights, expiration dates and territorial metadata
+    (verification)
+  \item Systematic audits and sanctions for repeated errors
+\end{itemize}
+
+\textbf{Why audit platforms algorithmically}: to understand their operations and compliance; to inform
+the design of legal frameworks for platforms; as risk-assessment tools for regulating digital
+platforms and AI systems.
+
+% ---------------------------------------------------------------------
+\subsection{Critical Assessment}
+
+\textbf{Limitations raised in the lecture}:
+\begin{itemize}
+  \item The audit shows \emph{that} coverage is incomplete, not \emph{why} a rightsholder is absent:
+    exclusion, fees, administrative burden, unawareness and voluntary non-enforcement cannot be told
+    apart
+  \item The causes of wrong claims (good-faith mistakes, complex rights chains, negligence, fraud)
+    cannot be separated; fraud is possible, not proven
+  \item The welfare conclusions come from a stylized toy model
+\end{itemize}
+
+\begin{added}
+\textbf{Further points}:
+\begin{itemize}
+  \item \textbf{External validity}: whole works on blank, private videos differ from real uploads
+    (excerpts, covers, remixes, possible fair use)
+  \item \textbf{Classical music is a special case}: many copyrighted recordings of the same public-domain
+    compositions exist, so the 45\,\% may not carry over to other genres
+  \item \textbf{Under-enforcement is not automatically bad}: it is measured against legal entitlement,
+    not welfare; unclaimed videos keep revenue with uploaders
+  \item \textbf{Trade-off}: restricting access may also limit abuse; wider access could reduce
+    under-enforcement but increase false claims. Separating matching from verification addresses this
+  \item \textbf{Regulatory context}: the EU Digital Services Act requires audits and risk assessments of
+    very large platforms, and Art.~17 of the EU Copyright Directive (2019) pushes platforms towards upload
+    filters; both make the accuracy of systems like Content ID a regulatory question
+\end{itemize}
+\end{added}

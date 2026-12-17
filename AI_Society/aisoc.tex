@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{tikz}
-\usetikzlibrary{shapes,positioning,arrows,arrows.meta,fit,calc}
+\usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage[nosf]{kpfonts}
@@ -29,13 +29,9 @@
 
 \input{inhalt/def}
 
-% true: highlight content not taken from the lecture (added, reading) and show open questions (\unclear)
-% false: clean version, marked content shown as normal text, \unclear hidden
+% true: show content not taken from the lecture (added, reading) in coloured boxes, with a legend
+% false: clean version, boxed content shown as normal text
 \showmarkerstrue
-
-% true: show self-test answers at the end of each chapter
-% false: hide them (for practicing)
-\showanswerstrue
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.6ex}
@@ -65,24 +61,25 @@
 \tableofcontents
 \clearpage
 
+% legend for the orange/blue boxes, on its own page
+\markerlegend
+\clearpage
+
 % ---------------------------------------------------------------------
 % Chapters (one per lecture)
 % ---------------------------------------------------------------------
-\setcounter{section}{-1}
+\setcounter{section}{0}
 
-% \input{inhalt/00_opening}\clearpage
-% \input{inhalt/01_platform_governance}\clearpage
-% \input{inhalt/02_raisd}\clearpage
-% \input{inhalt/03_governance_paradoxes}\clearpage
-% \input{inhalt/04_ai_social_impact}\clearpage
-% \input{inhalt/05_careers}\clearpage
-% \input{inhalt/06_managing_risks}\clearpage
-% \input{inhalt/07_labour_market}\clearpage
-% \input{inhalt/08_cybersecurity}\clearpage
-% \input{inhalt/09_power_politics}\clearpage
-% \input{inhalt/10_performativity}\clearpage
-% \input{inhalt/11_human_ai_collaboration}\clearpage
-% \input{inhalt/12_running_amok}\clearpage
-% \input{inhalt/13_synthesis}
+\input{inhalt/01_platform_governance}\clearpage
+\input{inhalt/02_raisd}\clearpage
+\input{inhalt/03_governance_paradoxes}\clearpage
+\input{inhalt/04_ai_social_impact}\clearpage
+\input{inhalt/05_careers}\clearpage
+\input{inhalt/06_managing_risks}\clearpage
+\input{inhalt/07_labour_market}\clearpage
+\input{inhalt/08_cybersecurity}\clearpage
+\input{inhalt/10_performativity}\clearpage
+\input{inhalt/11_human_ai_collaboration}\clearpage
+\input{inhalt/12_running_amok}
 
 \end{document}

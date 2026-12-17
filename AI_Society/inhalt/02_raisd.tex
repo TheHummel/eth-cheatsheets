@@ -1,0 +1,244 @@
+\section{RAISD: Researching AI, Society and Democracy in Switzerland}
+\label{sec:raisd}
+
+\textbf{Speaker}: Aleksandra Urman (Social Computing Group, University of Zurich), with
+C.~Hertweck, G.~Astante, O.~Marsh, A.~Müller and A.~Hannak (UZH and AlgorithmWatch CH)
+
+% ---------------------------------------------------------------------
+\subsection{Core Question and Thesis}
+
+How can we study the societal impact of AI in Switzerland, where evidence is scarce, and get that
+evidence to people outside academia? Urman presents RAISD, a collaboration between a university
+research group and an advocacy NGO, and a case study: how Google's and Bing's \emph{AI summaries}
+(AI Overviews) present the 2026 Swiss popular vote on the ``10-million initiative''.
+
+The findings: generative AI is already built into search for high-stakes political topics, in all
+national languages. Whether a summary appears depends strongly on the language and the exact query.
+The summaries cite mostly government and media sources, with little diversity among media outlets,
+and most cited links take a side. Why summaries differ cannot be explained from outside, because the
+systems are not transparent. The team concludes that there is a \textbf{strong need to regulate how
+generative AI is integrated into search engines}.
+
+% ---------------------------------------------------------------------
+\subsection{Key Concepts}
+
+\definition{RAISD} joint project of the \emph{Social Computing Group} (SCG, University of Zurich;
+interdisciplinary research on societal impacts of technology) and \emph{AlgorithmWatch CH}
+(research and advocacy NGO working towards AI that strengthens human rights, democracy and
+sustainability). Rationale: evidence on Switzerland is scarce, and scientific research is slow and
+often does not reach non-academic audiences. So the two co-design the research, SCG does the main
+research, and AlgorithmWatch CH turns the results into advocacy for policymakers, journalists and the
+public
+
+\definition{What is AI?} hard to define, because the term covers very different technologies.
+Urman's analogy: as if we had no separate words for cars and spaceships and called both
+``vehicles''. The term was coined in 1955 by John McCarthy as ``the science and engineering of making
+intelligent machines'', in a funding proposal, and was vague from the start. The humorous
+definition ``AI is whatever hasn't been done yet'' captures that once a technology is established
+(e.g.\ email spam filters), we stop thinking of it as AI (often called the \emph{AI
+effect})
+
+\definition{RAISD's working definition of AI} a constellation of technologies built around
+``classic'' predictive machine learning (ML), deep learning or generative AI: recommender systems
+(e.g.\ in web search), text-to-text and text-to-image generators and tools built on them (e.g.\
+chatbots), and ranking and filtering algorithms (e.g.\ in search engines). The project looks at the
+side of these technologies that has \emph{societal impact}
+
+\definition{Algorithm auditing} studying the impact and inner workings of algorithmic systems, most
+often on online platforms, from the outside (as in Section~\ref{sec:platform_governance}). Here:
+sending many systematic queries to search engines and recording what the AI summaries show
+
+\definition{AI summaries / AI Overviews} generated text that search engines show above the results,
+answering the query directly and citing some links as sources
+
+\definition{Zero-click search} the user gets the answer on the results page and clicks no link, so
+media outlets lose traffic
+
+\definition{Framing} the two sides use different names for the same initiative to push their
+interpretation: ``sustainability initiative'' (pro) vs.\ ``chaos initiative'' or ``termination
+initiative'' (con). General term: selecting and emphasising some aspects of an issue so
+that a particular interpretation follows. The study therefore used all of these names as search
+terms
+
+% ---------------------------------------------------------------------
+\subsection{Why Study AI's Societal Impacts: Three Sources of Risk}
+
+Urman sorts AI risks into three overlapping areas:
+\begin{enumerate}
+  \item \textbf{AI that does not work as promised}
+  \begin{itemize}
+    \item \emph{Predictive AI} often does not work well \emph{even when used exactly as advertised},
+      e.g.\ predicting criminal recidivism or individual students' scores. Reason: individual life
+      outcomes are hard to predict, since they often depend on chance and unobserved circumstances
+    \item \emph{Generative AI} usually works well enough in the narrow sense: it produces coherent
+      text and realistic images. Its risks concern \textbf{accuracy and bias}, because it ``has no
+      concept of truth, fairness or politeness''. Examples: Google's AI Overview recommending to eat
+      ``at least one small rock per day''; the group's own audits of AI Overviews on baby care and
+      pregnancy, and of cultural bias in text-to-image systems
+  \end{itemize}
+  \item \textbf{AI that works really well but is deployed maliciously}: image recognition used for
+    facial recognition in public spaces, mass surveillance and harassment; AI that mimics human
+    voices, faces or text, used for impersonation, scams and deepfakes
+  \item \textbf{The way AI is created}: how training data is obtained (e.g.\ copyright, consent), the labour
+    behind data labelling, and the energy and resource use of training.
+\end{enumerate}
+
+\textbf{Why this matters}: the three areas call for different responses. If AI does not work,
+the question is whether it should be used at all; if it works but is misused, the question is who may
+deploy it for what; if the harm lies in how AI is made, the question concerns the production
+process.
+
+\textbf{How RAISD works}: a ``Swiss army knife'' of methods from communication science, psychology,
+education, computer science and mathematics: algorithm auditing, interviews, surveys, agent-based
+modelling, and data-science methods (digital trace data, statistics, natural language processing).
+The principle: \textbf{fit the method to the research question, not the other way around}. Topics
+(about three projects per year) are chosen jointly by SCG and AlgorithmWatch CH in a ranking vote.
+A coordinator who works part-time at both organisations links them and translates interim findings
+into formats the NGO can use.
+
+% ---------------------------------------------------------------------
+\subsection{Case Study: AI Summaries and the 10-Million Initiative}
+
+\textbf{Why popular votes}: Swiss direct democracy lets citizens put issues to a popular vote by
+collecting signatures; there are votes at federal, cantonal and municipal level, on about four voting
+days a year, and parties and associations take public positions. Even in such a lively debate, what
+people find online matters:
+\begin{itemize}
+  \item It might not change results, but it might \textbf{subtly influence} them (quality, accuracy,
+    framing of information)
+  \item This holds for all elections, but particularly for Swiss votes: voting is
+    \textbf{issue-based}, so people need to gather new information for each vote
+  \item Scientifically convenient: a \textbf{binary yes/no} vote is easier to analyse
+\end{itemize}
+
+\textbf{Issues beyond the current vote}:
+\begin{enumerate}
+  \item \textbf{Threat to media diversity}: zero-click search reduces traffic to media outlets
+  \item \textbf{Threat to access to reliable information}: what counts as ``reliable'' is curated
+    by search engines
+  \item \textbf{Unaccounted-for power}: the influence of a single company on what people read grows
+    considerably, and with it its influence on democratic debate, deliberation and decision-making
+\end{enumerate}
+
+\textbf{The vote}: the ``No to a 10-million Switzerland'' initiative (vote on June 14, 2026),
+launched by the center-right Swiss People's Party (SVP/UDC), demanded keeping the resident
+population (about 9 million) below 10 million by restricting immigration. It was \textbf{rejected,
+55\,\% to 45\,\%}. (The Federal Council and Parliament recommended a No.)
+
+\textbf{Research questions}:
+\begin{itemize}
+  \item[\textbf{RQ1}] How often do AI summaries appear for users in Switzerland in a political context?
+  \item[\textbf{RQ2}] What sources do AI summaries give visibility to?
+  \item[\textbf{RQ3}] How do AI summaries represent the opposing sides?
+\end{itemize}
+
+\textbf{Design}: algorithm audit. Search queries combined the initiative's names (official name,
+pro and con framings) with suffixes such as ``arguments'', ``pro'', ``no'' or ``how to vote?'', in
+German, French, Italian, Romansh and English. They were run automatically on Google and Bing twice a
+day from Zurich and Bern during the two months before the vote. The scraper saved each AI summary's
+text and links. The cited links were then annotated by hand for source type (e.g.\ government,
+media, party), topic, position on the initiative and language. Citations were highly concentrated:
+\textbf{78 links accounted for half of all references}, so labelling about 600 links covered about
+80\,\% of them.
+
+\textbf{Results at a glance}:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Question} & \textbf{Finding} \\
+\midrule
+RQ1: how often? & AI summaries appear \textbf{regularly in every language}: on Google, for 14\,\%
+  (Italian) to 29\,\% (French) of queries; German 18\,\%, Romansh 25\,\%, English 28\,\%. Within
+  German it depends strongly on the exact query: for about half of the German search terms Google
+  \emph{rarely or never} showed a summary, for about a quarter \emph{almost always}, and few lay in
+  between. Most summaries came from Google \\
+\addlinespace
+RQ2: which sources? & \textbf{Government bodies (24\,\%) and media outlets (23\,\%) supply almost
+  half of all citations} (Google and Bing), followed by NGOs and associations (15\,\%), parties
+  (13\,\%), platforms (10\,\%), initiative committees (9\,\%); companies almost never. Government
+  and the public broadcaster are the most cited, but there is \textbf{little source diversity among
+  media outlets} \\
+\addlinespace
+RQ3: which side? & \textbf{Links that take a side outnumber balanced overviews two to one}
+  (about 64\,\% vs.\ 33\,\%). Con links (con or leaning con, about 47\,\%) clearly outnumber pro
+  links (about 17\,\%), yet the SVP is by far the most cited party. Whether the summaries lean pro
+  or con overall is \textbf{unclear} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize, x=0.13mm]
+  % widths in per mille of 1000 -> 130 mm total
+  \def\h{5mm}
+  \fill[myblue]        (0,0)   rectangle (140,\h);
+  \fill[myblue!45]     (140,0) rectangle (169,\h);
+  \fill[mygray!20]     (169,0) rectangle (495,\h);
+  \fill[myred!45]      (495,0) rectangle (625,\h);
+  \fill[myred]         (625,0) rectangle (965,\h);
+  \fill[mygray!45]     (965,0) rectangle (1000,\h);
+  \node[white]  at (70,2.5mm)  {pro 14};
+  \node         at (332,2.5mm) {balanced overview 33};
+  \node         at (560,2.5mm) {lean.\ con 13};
+  \node[white]  at (795,2.5mm) {con 34};
+  \node[below] at (155,0) {lean.\ pro 3};
+  \node[below] at (982,0) {unclear 3.5};
+\end{tikzpicture}
+
+{\footnotesize\color{mygray} Position of annotated links cited in AI summaries (\%)}
+\end{center}
+
+\textbf{Why the lean is unclear}: the analysis so far uses aggregate citation counts only. Telling
+whether a summary leans one way requires analysing the individual summaries, which is ongoing.
+A further reason for caution: the government opposed the initiative, so frequent citations of
+official sources may partly explain why con links dominate.
+
+\textbf{Outlook (the team's conclusions)}:
+\begin{itemize}
+  \item Generative AI is already deeply integrated into search engines in Switzerland, even for
+    high-stakes political topics, and not just for one language group
+  \item AI summaries differ between languages and search engines, but \textbf{it is unclear why},
+    because AI summaries are kept intransparent
+  \item Government and the public broadcaster are cited most, but there is little source diversity
+    among media outlets
+  \item Google has announced it will integrate generative AI even more, so there is a strong need to
+    regulate how generative AI is integrated into search engines
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Critical Assessment}
+
+\textbf{Limitations raised in the lecture}:
+\begin{itemize}
+  \item Results so far are \textbf{aggregate metrics}; whether summaries lean pro or con is open
+  \item The causes of differences between languages and engines cannot be identified, because the
+    systems are intransparent
+  \item Annotation covers about 80\,\% of references, not all
+\end{itemize}
+
+\begin{added}
+\textbf{Further points}:
+\begin{itemize}
+  \item \textbf{Supply, not effect}: the audit measures what search engines show, not what voters
+    read, believe or vote. ``Subtle influence'' on votes is a concern, not a finding
+  \item \textbf{Citations are not content}: which links a summary cites says little about whether its
+    text represents them accurately or fairly. A summary can cite a balanced source and still frame
+    the issue one-sidedly
+  \item \textbf{Taking a side is not bias}: in a referendum, partisan sources are legitimate. What
+    matters is whether both sides are represented fairly, which the counts alone do not show
+  \item \textbf{Snapshot}: one vote, two cities, one period; search engines change their systems
+    often, so results may not carry over to later votes
+  \item \textbf{No ground truth}: unlike the Content ID audit (Section~\ref{sec:platform_governance}),
+    there is no single ``correct'' summary to compare against, so the audit describes patterns
+    rather than measuring errors
+  \item \textbf{Researcher and advocate in one project}: the RAISD model helps evidence reach policy,
+    but combining research with advocacy may raise questions about neutrality; RAISD separates the
+    roles (SCG does the research, AlgorithmWatch CH the advocacy)
+  \item \textbf{Regulatory context}: in the EU, the Digital Services Act requires very large search
+    engines such as Google to assess and mitigate systemic risks, including to electoral processes.
+    Switzerland is not bound by it and has been discussing its own platform regulation
+\end{itemize}
+\end{added}

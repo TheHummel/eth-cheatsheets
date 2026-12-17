@@ -1,18 +1,15 @@
 \definecolor{myblue}{cmyk}{1,.72,0,.38}
 \definecolor{mygreen}{RGB}{0,128,0}
-\definecolor{myorange}{RGB}{255,165,0}
 \definecolor{mygray}{RGB}{51,51,51}
-\definecolor{mypurple}{RGB}{132,43, 225}
 \definecolor{myred}{RGB}{200,30,30}
 \definecolor{myadded}{RGB}{230,110,0}
 \definecolor{myreading}{RGB}{0,130,140}
-\definecolor{myanswers}{RGB}{90,90,90}
-
-\pgfdeclarelayer{background}
-\pgfsetlayers{background,main}
 
 \everymath\expandafter{\the\everymath \color{myblue}}
 \everydisplay\expandafter{\the\everydisplay \color{myblue}}
+% tables are set in math mode internally; keep their text black
+\AtBeginEnvironment{tabular}{\everymath{}}
+\AtBeginEnvironment{tabularx}{\everymath{}}
 
 \renewcommand{\baselinestretch}{1.05}
 
@@ -22,34 +19,9 @@
   \noindent\textbf{\color{mygreen}#1:}
 }
 
-\newcommand{\definitionempty}[0]{
-  \par\vspace{0.5ex}
-  \noindent\textbf{\color{mygreen}Def.:}
-}
-
-\newcommand{\theorem}[0]{
-  \par\vspace{0.5ex}
-  \noindent\textbf{\color{mypurple}Thm.:}
-}
-
-\newcommand{\lemma}[0]{
-  \par\vspace{0.5ex}
-  \noindent\textbf{\color{myorange}Lemma:}
-}
-
-\newcommand{\comment}[0]{
-  \par\vspace{0.5ex}
-  \noindent\textbf{\color{mygray}Comment:}
-}
-
 \newcommand{\example}[0]{
   \par\vspace{0.5ex}
   \noindent\textbf{\color{mygray}Ex.:}
-}
-
-\newcommand{\intuition}[0]{
-  \par\vspace{0.5ex}
-  \noindent\textbf{\color{mygray}Intuition:}
 }
 
 % ---------------------------------------------------------------------
@@ -68,18 +40,14 @@
 }
 
 % block of content added beyond the lecture
-\newenvironment{added}{%
+\NewEnviron{added}{%
   \ifshowmarkers
     \begin{mdframed}[style=added]%
-    \textsf{\scriptsize\color{myadded}\textbf{[not in lecture]}}\par
+    \BODY
+    \end{mdframed}%
+  \else
+    \BODY
   \fi
-}{%
-  \ifshowmarkers\end{mdframed}\fi
-}
-
-% short inline addition beyond the lecture
-\newcommand{\addedin}[1]{%
-  \ifshowmarkers{\color{myadded}[+\,}#1{\color{myadded}\,]}\else#1\fi
 }
 
 % content taken from a course reading (paper, optional read)
@@ -94,48 +62,30 @@
 \newenvironment{reading}[1][]{%
   \ifshowmarkers
     \begin{mdframed}[style=reading]%
-    \textsf{\scriptsize\color{myreading}\textbf{[from reading%
-      \if\relax\detokenize{#1}\relax\else: #1\fi]}}\par
+    \if\relax\detokenize{#1}\relax\else\textsf{\scriptsize\color{myreading}\textbf{#1}}\par\fi
   \fi
 }{%
   \ifshowmarkers\end{mdframed}\fi
 }
 
-% short inline content from a reading
-\newcommand{\fromreading}[1]{%
-  \ifshowmarkers{\color{myreading}[R\,}#1{\color{myreading}\,]}\else#1\fi
-}
-
-% open question / something unclear in the slides
-\newcommand{\unclear}[1]{%
+% legend explaining the two box colours
+\newcommand{\markerlegend}{%
   \ifshowmarkers
-    \par\noindent{\sffamily\scriptsize\color{myred}\textbf{[?]}~#1}\par
+    \begin{minipage}{\textwidth}\raggedright
+    {\sffamily\small\bfseries\color{myblue} How to read the boxes\par}\vspace{0.5ex}
+    \begin{mdframed}[style=added]
+      \small Orange boxes are \textbf{not from the lecture}: additions such as background,
+      further critique and open questions.
+    \end{mdframed}
+    \begin{mdframed}[style=reading]
+      \textsf{\scriptsize\color{myreading}\textbf{Source of the reading}}\par
+      \small Blue boxes are \textbf{from a course reading} (paper or optional reading), named at the
+      top of the box. Everything outside a box is from the lecture.
+    \end{mdframed}
+    \end{minipage}
   \fi
 }
 
-% ---------------------------------------------------------------------
-% Self-test answers (toggle \showanswerstrue/false in aisoc.tex)
-% ---------------------------------------------------------------------
-\newif\ifshowanswers
-
-\global\mdfdefinestyle{answers}{%
-    linecolor=myanswers, linewidth=0.5pt,
-    backgroundcolor=myanswers!5,
-    roundcorner=3pt,
-    innerleftmargin=6pt, innerrightmargin=6pt,
-    innertopmargin=4pt, innerbottommargin=4pt,
-    leftmargin=0mm, rightmargin=0mm,
-    skipabove=1.5ex, skipbelow=1ex
-}
-
-\NewEnviron{answers}{%
-  \ifshowanswers
-    \begin{mdframed}[style=answers]%
-    \textsf{\small\color{myanswers}\textbf{Answers}}\par\vspace{0.3ex}
-    \BODY
-    \end{mdframed}%
-  \fi
-}
 
 % ---------------------------------------------------------------------
 % Section styling (one column, 11pt)
