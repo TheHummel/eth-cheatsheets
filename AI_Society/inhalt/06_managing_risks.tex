@@ -1,0 +1,181 @@
+\section{Managing the Risks of AI: the Role of Policy and Technology}
+\label{sec:managing_risks}
+
+\textbf{Speakers}: Tobias Schmidt (policy) and Florian Tramèr (security and privacy), both ETH Zurich
+
+% ---------------------------------------------------------------------
+\subsection{Core Question and Thesis}
+
+How should we regulate generative and agentic AI? Schmidt compares AI with other ``risky''
+technologies (pollution, nuclear power, aviation, drugs) and argues that AI differs in ways that
+break the usual tools: it is \emph{trained, not designed}, so it cannot be audited against a
+specification; it is cheap to copy and hard to keep from bad actors; and it crosses borders. Because
+the technology moves faster than regulation (the \textbf{Collingridge dilemma}), he recommends
+\textbf{analysing emerging technologies early} and \textbf{policy experimentation}, across
+jurisdictions and through \textbf{regulatory sandboxes}. The reading (Judge, Nitzberg and Russell,
+2024) makes the same core point: for generative AI, ``code isn't law''.
+
+% ---------------------------------------------------------------------
+\subsection{Key Concepts}
+
+\definition{Collingridge dilemma} shown by Schmidt as two curves over time: \textbf{knowledge} about a
+technology's impacts rises, while the \textbf{ability to act} (change or control it) falls.
+\begin{itemize}
+  \item \emph{Early}: the technology is easy to change, but its impacts are unknown
+    (\textbf{information problem})
+  \item \emph{Late}: impacts are known, but the technology is entrenched in the economy, law and
+    society and hard to change (\textbf{power/entrenchment problem})
+  \item \emph{Responses}: do not wait for certainty and do not lock in rigid, permanent rules; instead
+    keep policy flexible while gathering evidence: start analysing early, experiment with policy,
+    use regulatory sandboxes (often called anticipatory or adaptive governance)
+\end{itemize}
+Also used by Blasimme (Section~\ref{sec:governance_paradoxes}); Schmidt refers to him on starting to analyse emerging technologies early.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.5\linewidth, height=3.6cm, xmin=0, xmax=10, ymin=0, ymax=1.1,
+  xlabel={time}, xtick=\empty, ytick=\empty, axis lines=left,
+  label style={font=\footnotesize},
+  legend style={font=\footnotesize, draw=none, at={(1.03,0.5)}, anchor=west}]
+  \addplot[myblue, very thick, domain=0:10, samples=60] {1/(1+exp(-(x-5)))};
+  \addplot[myred, very thick, domain=0:10, samples=60] {1-1/(1+exp(-(x-5)))};
+  \legend{knowledge of impacts, ability to act}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\definition{Regulatory sandbox} a \textbf{temporary} regulatory set-up (e.g.\ 6 months) in which new
+technologies are tried out under supervision, with clear communication to clearly defined
+participants (e.g.\ customers). It is trial and error that \textbf{generates evidence before wide
+adoption}, while rules stay adjustable
+
+\definition{Policy experimentation across jurisdictions} different places try different rules;
+others observe and adopt the most effective and efficient designs
+
+\definition{``Code isn't law''} (Judge et al.) Lessig's dictum ``code is law'' assumed
+that software behaviour follows from code humans write, so it can be checked against rules. In deep
+learning, behaviour \emph{emerges} from training billions of parameters, so a rule like ``must not
+give medical advice'' cannot be written into the model, and compliance cannot be demonstrated
+
+% ---------------------------------------------------------------------
+\subsection{How We Regulate Other Risky Technologies, and Why AI Is Different}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.3\linewidth}
+  >{\raggedright\arraybackslash}p{0.2\linewidth} X@{}}
+\toprule
+\textbf{Type of harm} & \textbf{Examples} & \textbf{Policy options} \\
+\midrule
+Permanent but limited harm & pollution (noise, air, climate) & performance standards (incl.\ bans);
+  taxes on harm (polluter pays); auditing \\
+Harm in rare situations & nuclear power, aircraft & licensing based on approval of the
+  \textbf{design} by a technical regulator (e.g.\ US nuclear and aviation regulators); physical
+  containment (remote places); auditing \\
+Possibly permanent harm & new drugs & licensing conditional on \textbf{extensive testing} in
+  (pre-)clinical trials \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Features of generative/agentic AI that stand out}:
+\begin{enumerate}
+  \item Neural networks are \textbf{trained, not designed}; billions of parameters; properties
+    emerge fast $\Rightarrow$ \textbf{no auditing against regulatory or design specifications}
+    (black box)
+  \item It is close to impossible to keep it away from adversaries (``bad guys'')
+  \item It may exceed human capabilities and find ways to circumvent regulation
+  \item Strict rules in one place (e.g.\ the EU) do not stop AI from elsewhere being used in, or
+    attacking, that place
+  \item Other risky technologies are narrow in application and their supply can be controlled (e.g.\
+    nuclear non-proliferation); AI has \textbf{zero marginal cost of distribution} and runs on cheap
+    general-purpose hardware
+  \item \textbf{Operational drift} through self-reflection loops, without human intervention
+\end{enumerate}
+
+\textbf{Deepfakes vs.\ ``going rogue''}: A deepfake is \emph{misuse}: the AI works as intended and a human uses it
+to harm, so policy targets users and access (liability, labelling, detection, bans on uses). Going
+rogue is \emph{loss of control}: the AI itself acts against its developers' intentions, so policy
+must target the system (testing, containment, kill switches, limits on autonomy).
+
+\textbf{Options for governing AI risks}: new model release only after auditing; restrictions on compute
+hardware for training; reform of liability law to address the black-box problem; mandatory software
+wrappers independent of the AI model; mandatory circuit breakers and kill switches; bans.
+
+\textbf{The EU AI Act's risk levels}: the higher the risk, the stricter the rules.
+\begin{itemize}
+  \item \textbf{Unacceptable risk}: banned, e.g.\ manipulation, social scoring, predictive policing
+  \item \textbf{High risk}: conformity assessment before market entry, e.g.\ AI in toys, aviation,
+    biometrics, critical infrastructure
+  \item \textbf{Limited risk}: transparency obligations, e.g.\ chatbots, AI-generated text, images,
+    audio or video
+  \item \textbf{Minimal risk}: no specific obligations (voluntary codes), e.g.\ video games, spam filters
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{The Reading: Judge, Nitzberg and Russell (2024), ``When Code Isn't Law''}
+
+\begin{reading}[Judge et al.\ 2024, optional reading]
+\textbf{Thesis}: the traditional model of regulating high-risk technology (an expert agency that sets
+specifications, audits compliance, licenses and can intervene, as for aviation and nuclear power)
+should be \emph{adapted}, not discarded. Policy must contain risks from today's opaque models while
+supporting research into \emph{provably safe} AI architectures.
+
+\textbf{Five reasons why AI challenges the traditional model}:
+\begin{enumerate}
+  \item It is a \textbf{general-purpose technology} with uses across the economy
+  \item Governments are less involved in developing it; a few large firms dominate (tendency to
+    monopoly), while open-source models let users fine-tune away safety guardrails
+  \item \textbf{Human values} are central: ``safety'' is obvious for planes (no crashes), but contested
+    for AI (alignment with whose values?)
+  \item It may \textbf{exceed human capabilities}
+  \item It is \textbf{not designed}: behaviour emerges from training, so it cannot be audited against
+    specifications, and failures cannot be traced and fixed. Testing (red-teaming) cannot cover all
+    cases, as jailbreaks show
+\end{enumerate}
+
+\textbf{Three lessons from aviation and nuclear power}: (1) \textbf{consolidate oversight} in one
+regulator over the whole life cycle (e.g.\ a registry of large models); (2) \textbf{require formal
+verification}, i.e.\ mathematical guarantees instead of testing, and ``red lines'' (e.g.\ no
+self-replication, no hacking, no bioweapon advice); (3) \textbf{mandate independent monitoring} with
+the power to recall systems quickly (an off switch). Voluntary self-regulation is even less
+appropriate than for aviation. Well-designed first rules can create \emph{policy feedback effects} that
+build support for stronger rules later.
+\end{reading}
+
+% ---------------------------------------------------------------------
+\subsection{Security and Privacy of Machine Learning}
+
+\begin{added}
+No slides were provided. Typical points from this field include:
+\begin{itemize}
+  \item \textbf{Jailbreaks}: inputs that make a model ignore its safety training; new ones keep being
+    found, so safety filters are an arms race
+  \item \textbf{Prompt injection}: for AI agents, instructions hidden in web pages, emails or documents
+    can hijack the agent, because the model cannot reliably separate data from instructions
+  \item \textbf{Adversarial examples and data poisoning}: small input changes, or manipulated training
+    data, change model behaviour
+  \item \textbf{Memorization}: models can reveal training data, including personal data
+  \item \textbf{Consequence}: technical defences reduce risk but give no guarantees, which is why
+    policy (liability, limits on deployment, monitoring) is needed alongside technology; this matches
+    Schmidt's ``no auditing against specifications'' and Judge et al.'s ``code isn't law''
+\end{itemize}
+\end{added}
+
+% ---------------------------------------------------------------------
+\subsection{Critical Assessment}
+
+\begin{added}
+\textbf{Further points}:
+\begin{itemize}
+  \item \textbf{Sandboxes have limits}: they are small, temporary and voluntary; risks that only appear
+    at scale or through misuse by outsiders may not show up in them
+  \item \textbf{Experimentation vs.\ race to the bottom}: competition between jurisdictions can produce
+    learning, but also pressure to regulate less to attract firms
+  \item \textbf{Formal verification} (Judge et al.) is not yet possible for today's large models, so the
+    proposal partly depends on future research
+  \item \textbf{Cross-border problem}: Schmidt's point that AI from elsewhere reaches the EU cuts both
+    ways: it limits national rules, but large markets can still set de facto global standards (Brussels
+    effect, Section~\ref{sec:platform_governance})
+\end{itemize}
+\end{added}

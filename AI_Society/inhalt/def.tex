@@ -1,0 +1,108 @@
+\definecolor{myblue}{cmyk}{1,.72,0,.38}
+\definecolor{mygreen}{RGB}{0,128,0}
+\definecolor{mygray}{RGB}{51,51,51}
+\definecolor{myred}{RGB}{200,30,30}
+\definecolor{myadded}{RGB}{230,110,0}
+\definecolor{myreading}{RGB}{0,130,140}
+
+\everymath\expandafter{\the\everymath \color{myblue}}
+\everydisplay\expandafter{\the\everydisplay \color{myblue}}
+% tables are set in math mode internally; keep their text black
+\AtBeginEnvironment{tabular}{\everymath{}}
+\AtBeginEnvironment{tabularx}{\everymath{}}
+
+\renewcommand{\baselinestretch}{1.05}
+
+% commands for definitions, theorems, etc.
+\newcommand{\definition}[1]{
+  \par\vspace{0.5ex}
+  \noindent\textbf{\color{mygreen}#1:}
+}
+
+\newcommand{\example}[0]{
+  \par\vspace{0.5ex}
+  \noindent\textbf{\color{mygray}Ex.:}
+}
+
+% ---------------------------------------------------------------------
+% Markers for content NOT taken from the lecture (toggle in aisoc.tex)
+% ---------------------------------------------------------------------
+\newif\ifshowmarkers
+
+\global\mdfdefinestyle{added}{%
+    topline=false, bottomline=false, rightline=false,
+    linecolor=myadded, linewidth=1.5pt,
+    backgroundcolor=myadded!6,
+    innerleftmargin=5pt, innerrightmargin=3pt,
+    innertopmargin=3pt, innerbottommargin=3pt,
+    leftmargin=0mm, rightmargin=0mm,
+    skipabove=0.8ex, skipbelow=0.8ex
+}
+
+% block of content added beyond the lecture
+\NewEnviron{added}{%
+  \ifshowmarkers
+    \begin{mdframed}[style=added]%
+    \BODY
+    \end{mdframed}%
+  \else
+    \BODY
+  \fi
+}
+
+% content taken from a course reading (paper, optional read)
+\global\mdfdefinestyle{reading}{%
+    style=added,
+    linecolor=myreading,
+    backgroundcolor=myreading!6
+}
+
+% block from a reading; optional argument names the source:
+% \begin{reading}[NBER paper, Sec. 4] ... \end{reading}
+\newenvironment{reading}[1][]{%
+  \ifshowmarkers
+    \begin{mdframed}[style=reading]%
+    \if\relax\detokenize{#1}\relax\else\textsf{\scriptsize\color{myreading}\textbf{#1}}\par\fi
+  \fi
+}{%
+  \ifshowmarkers\end{mdframed}\fi
+}
+
+% legend explaining the two box colours
+\newcommand{\markerlegend}{%
+  \ifshowmarkers
+    \begin{minipage}{\textwidth}\raggedright
+    {\sffamily\small\bfseries\color{myblue} How to read the boxes\par}\vspace{0.5ex}
+    \begin{mdframed}[style=added]
+      \small Orange boxes are \textbf{not from the lecture}: additions such as background,
+      further critique and open questions.
+    \end{mdframed}
+    \begin{mdframed}[style=reading]
+      \textsf{\scriptsize\color{myreading}\textbf{Source of the reading}}\par
+      \small Blue boxes are \textbf{from a course reading} (paper or optional reading), named at the
+      top of the box. Everything outside a box is from the lecture.
+    \end{mdframed}
+    \end{minipage}
+  \fi
+}
+
+
+% ---------------------------------------------------------------------
+% Section styling (one column, 11pt)
+% ---------------------------------------------------------------------
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {2ex}%
+                                {1.2ex}%
+                                {\color{myblue}\sffamily\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {2ex}%
+                                {0.6ex}%
+                                {\color{myblue}\sffamily\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {1.2ex}%
+                                {0.4ex}%
+                                {\sffamily\normalsize\bfseries}}
+\makeatother
+
+\setlist{itemsep=0.3ex, parsep=0.2ex, topsep=0.5ex, leftmargin=1.5em}

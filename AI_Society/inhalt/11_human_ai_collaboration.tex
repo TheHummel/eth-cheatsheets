@@ -1,0 +1,124 @@
+\section{Better Together? Expert--AI Collaboration in Cybersecurity}
+\label{sec:human_ai_collaboration}
+
+\textbf{Speaker}: Verena Zimmermann (Security, Privacy and Society, D-GESS, ETH Zurich)
+
+% ---------------------------------------------------------------------
+\subsection{Core Question and Thesis}
+
+Cybersecurity experts are scarce and overloaded, and AI handles data-heavy tasks quickly. Are experts and
+AI ``better together''? Zimmermann's answer: \textbf{yes and no}. A meta-analysis shows that human--AI
+teams on average do \emph{worse} than the better of the two alone. Collaboration pays off when AI
+\emph{augments} tasks in which humans excel. In three studies with security professionals she finds that
+\textbf{transparency (explainable AI) does not automatically create appropriate trust}, that trust builds
+over time through interaction, and that letting experts \textbf{adapt the AI's level of autonomy} helps.
+Her broader view: people are not the ``weakest link'' of security but part of the solution.
+
+% ---------------------------------------------------------------------
+\subsection{Key Concepts}
+
+\definition{Human-centered cybersecurity} security research that combines computer science and
+psychology; mission ``from risk to resilience''. Security rests on people, processes and technology
+
+\definition{Calibrated trust} trust in AI that matches its actual capabilities. \textbf{Over-trust} leads
+to \emph{misuse} (relying on the AI when it is wrong); \textbf{under-trust} leads to \emph{disuse} (not
+using it when it would help)
+
+\definition{Explainable AI (XAI)} explaining the AI's decision (e.g.\ which criteria it used and how it
+weighted them), so that users can judge when to rely on it
+
+\definition{Levels of AI autonomy} (after O'Neill et al.), from low to high: manual (human only),
+information acquisition automation, information analysis automation, human approval (AI proposes, human
+approves), human veto (AI acts unless the human objects), autonomous AI
+
+\definition{Trust vs.\ reliance} trust is an attitude (what people say), reliance is behaviour (whether
+they follow the AI). The two need not align
+
+% ---------------------------------------------------------------------
+\subsection{From Humans as a Problem to Humans as a Solution}
+
+People help security, e.g.\ a developer who noticed tiny delays and uncovered the backdoor in the
+\emph{XZ Utils} software (2024), preventing a major supply-chain attack; a Tesla employee who reported a
+bribery attempt to plant ransomware (2020); and employees being vigilant every day. Yet headlines treat
+people as the problem. Zimmermann describes \textbf{three stages}:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth} X@{}}
+\toprule
+\textbf{View of humans} & \textbf{Approach} \\
+\midrule
+\textbf{Problem} (constraining) & avoid human interaction through automation; restrict behaviour through
+  rules and policies; educate users to reduce errors \\
+\textbf{Liability} (considering) & reduce the security--usability trade-off; consider human needs and
+  limits; avoid errors through usable design; awareness and training \\
+\textbf{Solution} (enabling) & focus on errors \emph{and} successes; defer to expertise rather than
+  hierarchy; enhance resilience; encourage learning \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Evidence}
+
+\textbf{Meta-analysis} (Vaccaro et al.\ 2024, over 100 experiments): \textbf{on average, human--AI
+combinations performed worse than the best of humans or AI alone}. When humans alone outperformed the AI,
+combining them brought gains; when the AI alone outperformed humans, combining them brought losses.
+
+\textbf{Complementary strengths}: AI offers speed, precision, repetition and data-driven decisions;
+humans offer creativity, emotional and social intelligence, handling uncertainty and adaptability,
+experience and context. Together they could share tasks, combine skills and reduce workload.
+
+\textbf{Three studies} (with Neele Roch and the Swiss Cyber Circle):
+\begin{enumerate}
+  \item \textbf{Explore} (interviews with 27 professionals): AI can improve workflows, relieve them of
+    extensive and repetitive tasks and help with discretionary ones. \textbf{How much autonomy AI should
+    get depends on a risk--benefit analysis}: the \emph{task} (capability fit, urgency), the \emph{risk}
+    (error-proneness, potential impact, reversibility), the \emph{benefit} (of AI vs.\ a human expert) and
+    \emph{trust} (human control, experience, transparency). Transparency is relevant for trust
+  \item \textbf{Provide transparency} (online experiment with over 100 professionals, a critical security
+    task: judging whether URLs are malicious; with vs.\ without explanations of the AI's criteria and
+    weighting):
+    \begin{itemize}
+      \item \textbf{No appropriate trust}: trust was lower after the interaction, and experts did
+        \emph{not} get better at spotting the AI's wrong classifications
+      \item \textbf{Trust and reliance do not align}: attitudes changed but behaviour did not;
+        \textbf{over-reliance} persisted
+      \item \textbf{No change in performance or task load}
+      \item Conclusion: trust, reliance and performance depend not on transparency alone but on the
+        interplay of the AI's model and the expert's mental model (``You know why, but still rely'')
+    \end{itemize}
+  \item \textbf{Adapt autonomy} (online experiment; static vs.\ adaptable automation level): any
+    automation improved performance; participants preferred higher automation over time and switched
+    levels less as they gained experience; adaptable automation aligned with their decision process and
+    increased perceived autonomy. Aims: control over the collaboration, appropriate trust, human
+    autonomy, and situational awareness to take back control if automation fails
+\end{enumerate}
+
+\textbf{So, better together? Yes and no}:
+\begin{enumerate}
+  \item Identify tasks in which humans outperform AI alone, and \textbf{augment} them with AI
+  \item Transparency matters but does not automatically increase trust; consider the match between the
+    AI model and the expert's mental model
+  \item Trust builds over time through interaction experience; make AI autonomy levels
+    \textbf{adaptable}, modelled on how humans build trust in each other
+  \item Cybersecurity is high-stakes: consider relevance, suitability and criticality of each task
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\subsection{Critical Assessment}
+
+\textbf{Limitations raised in the lecture}: transparency alone does not deliver appropriate trust;
+Study~3 is still under review.
+
+\begin{added}
+\textbf{Further points}:
+\begin{itemize}
+  \item Online experiments with one task may not reflect real security operations (time pressure,
+    teams, consequences)
+  \item ``Explanations'' are often taken as the regulatory answer to black-box AI (e.g.\ human oversight
+    in the EU AI Act); these results suggest they are not sufficient
+  \item Preference for more automation over time may reflect growing calibrated trust or growing
+    complacency; the study design matters for telling them apart
+\end{itemize}
+\end{added}

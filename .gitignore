@@ -3,6 +3,7 @@
 
 /archive
 lectures/
+readings/
 
 # LaTeX build output
 build/
@@ -14,3 +15,4 @@ build/
 *.fdb_latexmk
 *.synctex.gz
 *.synctex(busy)
+*.dvi

@@ -1,0 +1,135 @@
+\section{Performativity in Machine Learning}
+\label{sec:performativity}
+
+\textbf{Speaker}: Celestine Mendler-Dünner (ETH Zurich)
+
+% ---------------------------------------------------------------------
+\subsection{Core Question and Thesis}
+
+Machine learning treats prediction like astronomy: collect data and learn a model of a world that does
+not react to the prediction. Mendler-Dünner argues that this \textbf{``astronomic'' view does not
+transfer to predictions embedded in society}: people react to predictions, so \textbf{predictions move
+the data}, and every social prediction problem is \emph{performative}. Consequences: retraining is
+chasing a moving target; \textbf{accuracy cannot tell ``learning'' apart from ``steering''}; and steering
+is a first-order concern in digital economies. She proposes \textbf{performative power}, a platform's
+ability to steer behaviour through its choice of model, as a new dimension of power that regulators
+should measure, with experiments, and hold platforms accountable for.
+
+% ---------------------------------------------------------------------
+\subsection{Key Concepts}
+
+\definition{Performativity} predictive models become part of, and shape, the processes they describe.
+Standard ML implicitly assumes that predictions cannot affect outcomes; in social settings they do
+
+\definition{Performative prediction} the data distribution depends on the deployed model. The
+\emph{performative risk} is a model's error on the data that surfaces \emph{after} it is deployed, not on
+the data it was trained on
+
+\definition{Self-fulfilling vs.\ self-negating predictions} recommender systems tend to be
+self-fulfilling (what is shown gets clicked); election forecasts can be self-negating (underdog effect:
+voters rally behind the predicted loser)
+
+\definition{Performative stability} a model that remains optimal for the data it itself induces, i.e.\
+a fixed point of retraining. Retraining converges to such points only if performativity is weak enough;
+a stable model is not necessarily the best possible one (the model with the lowest performative
+risk is called \emph{performatively optimal})
+
+\definition{Learning vs.\ steering} two ways to make predictions come true: \emph{learning} (fit
+patterns, understand preferences) and \emph{steering} (shape the data, select the population). Accuracy
+alone cannot disentangle them
+
+\definition{Performative power} the ability to steer individual behaviour through the choice of model:
+how much outcomes (e.g.\ clicks) change if the platform switched to a slightly different model. Like
+market power, it should come with responsibilities
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize, >=Stealth,
+  b/.style={draw=myblue, fill=myblue!8, rounded corners=2pt, align=center, minimum height=8mm,
+            text width=26mm}]
+  \node[b] (m) {model makes\\predictions};
+  \node[b, right=16mm of m] (p) {people / platform\\act on them};
+  \node[b, below=7mm of $(m)!0.5!(p)$] (d) {data distribution\\shifts};
+  \draw[->] (m) -- (p);
+  \draw[->] (p) |- (d);
+  \draw[->] (d) -| node[pos=0.5, below] {retrain} (m);
+\end{tikzpicture}
+
+{\footnotesize\color{mygray} The performative loop: retraining chases a moving target}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Examples: Predictions That Move the Data}
+
+\begin{itemize}
+  \item \textbf{Window tax} (England, 1696): wealth correlated with house size, so houses were taxed by
+    number of windows. People bricked up windows and the measure stopped being predictive
+  \item \textbf{Welfare targeting}: when predictions of socioeconomic status allocate benefits, people
+    adapt their answers and the statistical regularities collapse
+  \item \textbf{Housing prices}: online price estimates set expectations and influence sale prices
+  \item \textbf{Option pricing} (MacKenzie): the theory succeeded empirically not because it discovered
+    existing price patterns but because it pushed the market to conform to it
+  \item Early economists (Morgenstern 1928, Simon, Modigliani) saw that people reacting to forecasts makes
+    social prediction fundamentally different from physical prediction
+\end{itemize}
+
+\textbf{Why accuracy can mislead}:
+\begin{itemize}
+  \item \textbf{Predatory prediction}: the model gains accuracy at the expense of the people it
+    makes predictions about. To predict whether students pass after being offered support (the
+    prediction decides who gets support), one can (a) learn who benefits from support (learning), or
+    (b) classify all borderline students as failing (steering); without support they are discouraged
+    and the prediction comes true. Both look accurate
+  \item \textbf{Click prediction}: (a) learn users' preferences (learning), or (b) show only one option,
+    which users will likely click even if it is not the best (steering)
+\end{itemize}
+
+\textbf{Further consequences}:
+\begin{itemize}
+  \item \textbf{Distribution shift}: a model that was accurate, or statistically fair, before deployment
+    may no longer be after deployment. \textbf{Fairness metrics} measured on training data can invalidate
+    themselves
+  \item \textbf{Algorithmic recourse} (what a person can do to get a positive decision) works for one
+    individual, but if everyone takes the action, the model retrains and the recourse stops working
+  \item \textbf{Network effects} amplify platform power: a platform influences even people who do not use
+    it, through those who do
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Performative Power, Regulation and Measurement}
+
+\textbf{Steering as a policy issue}: in \emph{EU vs.\ Google (Shopping)}, the EU found that Google, by
+favouring its own comparison-shopping service through its ranking algorithms, departed from competition
+on the merits (investigation 2010--17, final judgement 2024, fine of 2.42 billion). \textbf{Policy
+proposal}: hold platforms accountable for their performative effects.
+
+\textbf{Measuring it from outside: the Powermeter study} (Mendler-Dünner, Carovano and Hardt 2024,
+``An engine, not a camera''). A browser extension randomly swapped adjacent Google search results for
+volunteers and recorded clicks (over 50,000 searches of 85 participants over 5 months). Because the swap
+was random, the comparison gives an unbiased causal estimate. \textbf{Result: by swapping two adjacent
+results, Google can reduce clicks to a website by about 40\,\%}; at Google's scale (about 13.7 billion
+searches per day) this corresponds to about a billion searches and can run a service out of business.
+
+\textbf{Why experiments}: from observational data one cannot tell whether people click an item because
+they wanted it or because it was shown to them; that is a \emph{causal} question about how they would
+have acted under a different model. Small changes can have large effects without looking problematic.
+The mechanisms are complex and hard to explain, but they can be \textbf{measured}. Alternatives:
+quasi-experiments and natural experiments (e.g.\ algorithm updates, staggered rollouts), or algorithmic
+randomness built into systems.
+
+% ---------------------------------------------------------------------
+\subsection{Critical Assessment}
+
+\textbf{Caveats raised in the lecture}: many questions remain open; retraining converges only under
+conditions, and then to something other than anticipated.
+
+\begin{added}
+\textbf{Further points}:
+\begin{itemize}
+  \item \textbf{Steering is not always bad}: medicine and public health \emph{aim} to change outcomes;
+    the problem is steering that serves the platform rather than users
+  \item \textbf{Measurement access}: the Powermeter needed volunteers and a browser extension; regulators
+    would need data access or the right to run experiments on platforms
+  \item \textbf{Small sample}: 85 participants are not representative of all Google users, even if the
+    randomization makes the effect estimate unbiased for them
+\end{itemize}
+\end{added}

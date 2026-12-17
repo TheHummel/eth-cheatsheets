@@ -1,0 +1,206 @@
+\section{Five Paradoxes of AI Governance (and One Possible Way Out)}
+\label{sec:governance_paradoxes}
+
+\textbf{Speaker}: Alessandro Blasimme (Health Ethics and Policy Lab, ETH Zurich)
+
+% ---------------------------------------------------------------------
+\subsection{Core Question and Thesis}
+
+How can AI be governed when evidence of its value is thin and the hype is loud? Using
+\emph{clinical} AI, Blasimme argues that the standard model of regulating medical technology
+(prove safety and efficacy \emph{before} market entry, then approve) does not fit AI. The reason is
+one underlying problem: \textbf{the fit between data, model and world}. Whether a model fits only
+shows once it is deployed, and deploying it changes the world it must fit. Each attempt to fix this
+creates the next problem, which gives \textbf{five paradoxes}. His way out is \textbf{procedural
+standardization}: trustworthiness cannot be secured at the level of the artifact alone, but must be
+coupled with standardized \emph{post-deployment} governance.
+
+% ---------------------------------------------------------------------
+\subsection{Key Concepts}
+
+\definition{Collingridge dilemma} Blasimme's starting point for ``governance paradoxes''. At an
+\textbf{early stage} a technology is easy to control, but its impact is hard to know; at a
+\textbf{late stage} there is much evidence of its impact, but it is hard to control (see also
+Section~\ref{sec:managing_risks})
+
+\definition{The ideal model vs.\ the current reality} for drugs, evidence comes first: clinical trials
+in phases I--III, then licensing, then phase IV monitoring. For AI-based medical devices, reality
+differs: 222 devices were approved in the USA and 240 in Europe (2015--20); of the devices approved in
+both, most were approved in Europe first, possibly because Europe's evaluation is relatively less
+rigorous. Meanwhile there are calls to ``show the evidence'' for the value of medical AI
+
+\definition{Model drift} a model's performance deteriorates over time because the data it was trained
+on and the conditions it is used in grow apart (patient populations, clinical practice, data
+recording or the outcomes themselves change)
+
+\definition{Silent trial} the model runs in parallel to normal care, but its outputs are not shown to
+clinicians, so its performance can be observed without influencing care
+
+\definition{Automation bias} the tendency to over-rely on automated output. Related human
+limitations: \emph{confirmation bias} (weighting evidence that confirms what one
+already believes), \emph{automation complacency} (less attention to monitoring an automated system),
+\emph{calibration drift} (trust grows faster than the system's reliability warrants),
+\emph{out-of-distribution blindness} (assuming the model stays competent outside the conditions it
+was built for)
+
+\definition{Self-fulfilling vs.\ self-defeating prophecy} a prediction that brings about the outcome it
+predicts vs.\ one that prevents it (see ``predictive accuracy paradox'')
+
+\definition{Procedural standardization} formalized, harmonized decision-making, oversight,
+monitoring and review through agreed procedures that are reproducible, auditable and independent of
+individual actors' discretion. Medical precedents: Institutional Review Boards (IRBs) and embryonic
+stem cell research oversight committees (ESCROs), which made innovation possible while stabilizing
+moral norms and protecting fundamental rights
+
+% ---------------------------------------------------------------------
+\subsection{The Five Paradoxes}
+
+The paradoxes form a loop around the fit between data, model and world. Each step is a reasonable
+response to the previous problem, and each creates the next one:
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=6mm,
+  p/.style={draw=myblue, fill=myblue!8, rounded corners=2pt, minimum width=24mm,
+            minimum height=6mm, align=center},
+  >=Stealth]
+  \node[draw=myblue, fill=myblue, text=white, rounded corners=3pt, align=center,
+        minimum width=28mm, minimum height=8mm] (c) {fit between\\data, model, world};
+  \node[p, above=7mm of c] (i) {1 Implementation};
+  \node[p, right=14mm of c, yshift=6mm] (o) {2 Performative oversight};
+  \node[p, right=8mm of c, yshift=-14mm] (h) {3 Human-in-the-loop};
+  \node[p, left=8mm of c, yshift=-14mm] (r) {4 Regularization};
+  \node[p, left=14mm of c, yshift=6mm] (a) {5 Predictive accuracy};
+  \draw[->] (i) to[bend left=15] node[above right, align=left] {data do not fit:\\monitor, correct} (o);
+  \draw[->] (o) to[bend left=15] node[right] {add human safeguard} (h);
+  \draw[->] (h) -- node[below] {ask model for consistency} (r);
+  \draw[->] (r) to[bend left=15] node[left] {act on predictions} (a);
+  \draw[->] (a) to[bend left=15] node[above left, align=right] {use changes world:\\back to start} (i);
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item \textbf{Implementation paradox}: \emph{clinical AI must be validated before use, yet its fit
+    with the world only becomes knowable once in use.}
+    \begin{itemize}
+      \item \example Google Health's diabetic-retinopathy screening in 11 clinics in Thailand had
+        ``specialist-level'' lab accuracy, yet 21\,\% of images in the first six months were rejected
+        as ungradable (poor lighting, slow internet), and ``ungradable'' results sent even healthy
+        patients to specialists. The failures came from the deployment conditions, not from the
+        model's diagnostic ability
+      \item \example A kidney-ultrasound model at a Toronto children's hospital was validated
+        retrospectively at an AUROC of 0.90, but performed at chance level (0.5) on the next
+        patients in a silent trial. Same hospital, same model; what had changed were the patients
+        (younger), the case mix and the image format. Local fixes restored performance
+      \item Regulators assess an \emph{artifact}; but performance depends on each local
+        \emph{instantiation}, which would require quality control at every site
+    \end{itemize}
+  \item \textbf{Performative oversight paradox}: \emph{AI must be continuously overseen after
+    deployment, yet oversight dissolves what was initially deployed.} Because of model drift, models
+    must be monitored, recalibrated and retrained. The longer this goes on, the less the model in use
+    is the model that was validated (Blasimme's image: the \emph{ship of Theseus}). Existing tools
+    such as the US FDA's \emph{Predetermined Change Control Plan} or
+    the EU AI Act's pre-specified changes (Art.~43(4)) answer a question about change \emph{after}
+    deployment with a specification written \emph{before} deployment
+  \item \textbf{Human-in-the-loop paradox}: \emph{humans are meant to correct AI failures, yet they
+    have biases and no access to the ``black box''.} The human placed in the loop can neither reliably
+    detect the model's errors nor fairly bear responsibility for them.
+    \begin{itemize}
+      \item \example In a mammography study, 27 radiologists read images with what they believed was an
+        AI system; some suggestions were deliberately wrong. When the ``AI'' was wrong, accuracy fell
+        from about 80\,\% to 20--45\,\%, and \textbf{even readers with a decade of experience followed
+        it into error} (automation bias)
+      \item \textbf{Shifting accountability}: the nearest human operator absorbs the blame for a
+        failure they had little power to prevent. The mechanism meant to secure accountability
+        relocates it away from those best placed to bear it (developers, institutions). Blasimme
+        calls the human in the loop a ``moral (and legal) fiction''
+    \end{itemize}
+  \item \textbf{Regularization paradox}: \emph{AI is valued for coping with complexity, yet
+    consistency requires making it simpler.} To ensure that similar patients are treated similarly,
+    someone must decide in advance what makes patients similar (``similar with respect to what?'')
+    and constrain the model accordingly. With hundreds of features, no two patients are alike unless
+    a few features are chosen as decisive. The model is then made to fit our prior expectations
+    rather than the data and the world, sacrificing the predictive power that motivated its use
+  \item \textbf{Predictive accuracy paradox}: \emph{clinical predictions need to be accurate, yet
+    their use makes them obsolete.} Acting on a prediction changes the outcome it predicts. Two
+    cases: 
+    \begin{itemize}
+      \item \textbf{self-defeating prophecy}: the prediction triggers an action that
+    prevents the outcome, e.g.\ a sepsis warning leads to early treatment; the intervention succeeds,
+    so the model's measured accuracy falls: a model that improves care looks inaccurate
+    \item \textbf{self-fulfilling prophecy}: the prediction triggers an action that produces the
+    outcome, e.g.\ a poor prognosis leads to withdrawal of treatment or lower priority for scarce
+    care; the prediction brings the outcome about, so accuracy holds while patients are harmed: a
+    model that looks accurate may cause harm 
+    \end{itemize}
+    
+    The EU AI Act's post-market monitoring (Art.~72) only checks that the system still meets its 
+    specification, not whether using it has changed the reality the specification was based on and 
+    the specification still describes the world.
+\end{enumerate}
+
+\textbf{The loop closes}: deployment is required to know whether a model fits the world, and
+deployment changes the world the model must fit.
+
+% ---------------------------------------------------------------------
+\subsection{One Possible Way Out: Post-Regulatory Governance}
+
+Blasimme does not propose new institutions but \textbf{letting existing tools evolve} towards
+procedural standardization:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}
+  >{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paradox} & \textbf{Existing tool} & \textbf{Proposed adjustment} \\
+\midrule
+Implementation & premarket clearance on retrospective validation & standardized local validation
+  before go-live (e.g.\ silent trials), specified and audited by the regulator \\
+Performative oversight & predetermined change control & authorize change \emph{procedures} and
+  performance envelopes; require notice of foundation-model updates \\
+Human-in-the-loop & human oversight (AI Act Art.~14) & make oversight an \emph{institutional}
+  function; base clinician liability on procedural care \\
+Regularization & bias mitigation (AI Act Art.~10) & document and justify similarity criteria and
+  fairness metrics and their costs, jointly with clinicians \\
+Predictive accuracy & post-market monitoring (AI Act Art.~72) & keep a comparator; set retirement
+  criteria in advance; evaluate patient outcomes \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Costs}: these adjustments are expensive. Blasimme's answer: a model that cannot justify the cost
+of its own local governance probably should not be deployed in that setting, and standardization is
+what makes the burden manageable. Procedural standardization does \emph{not} resolve the uncertainty;
+it moves it to where it can be measured, managed and shared, instead of hiding it behind a premarket
+authorization.
+
+\textbf{Three conclusions}:
+\begin{enumerate}
+  \item Clinical AI exposes structural governance paradoxes that existing regulatory models cannot
+    resolve
+  \item Trustworthiness cannot be secured at the level of the artifact alone; it must be coupled with
+    post-deployment governance
+  \item Procedural standardization is the most viable governance response in a post-regulatory
+    context
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\subsection{Critical Assessment}
+
+\textbf{Limitations raised in the lecture}: the adjustments have an obvious cost; standardization
+does not resolve the uncertainty, it only makes it manageable.
+
+\begin{added}
+\textbf{Further points}:
+\begin{itemize}
+  \item \textbf{Scope}: the argument is built on clinical AI, where evaluation, trials and committees
+    are well established. Whether it carries over to general-purpose AI (e.g.\ chatbots used for
+    medical advice) is open
+  \item \textbf{Who pays}: local validation at every site favours large, well-resourced hospitals and
+    could widen gaps in access to AI
+  \item \textbf{Procedures vs.\ outcomes}: procedural standardization can become box-ticking; IRBs are
+    also criticized for bureaucracy without better protection
+  \item \textbf{Relation to Collingridge}: Blasimme's answer is a way of governing at the late stage by
+    keeping the system under continuous, procedural control rather than relying on one early decision
+\end{itemize}
+\end{added}
